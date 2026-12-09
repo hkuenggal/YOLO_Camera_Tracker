@@ -204,26 +204,48 @@ The complete tracker requires:
 
 ### Software Environment
 
-The workshop system uses Python, YOLO, and OpenCV.
+Set up the Raspberry Pi with a Python virtual environment and the packages used by the gimbal controller and tracker.
 
-The Raspberry Pi is prepared with the required software environment and tracking application.
+#### 1. Install Python tools
 
-The workshop instructions use a Python virtual environment located in `~/gimbal`.
+Open a terminal on the Raspberry Pi and run:
 
-To activate the existing environment:
+```bash
+sudo apt update
+sudo apt install -y python3-pip python3-venv
+```
+
+#### 2. Create and activate the virtual environment
+
+```bash
+mkdir -p ~/gimbal
+cd ~/gimbal
+python3 -m venv .venv
+source .venv/bin/activate
+```
+
+Run the following package installation commands while the virtual environment is active:
+
+```bash
+python -m pip install ftservo-python-sdk pyserial
+python -m pip install ultralytics opencv-python numpy
+```
+
+#### 3. Add the gimbal controller and calibrate the servos
+
+Copy `gimbal_controller.py` into `~/gimbal/`, connect the servo controller, and run:
 
 ```bash
 cd ~/gimbal
 source .venv/bin/activate
+python gimbal_controller.py --calibrate-only
 ```
 
-### Calibrate and Run the Tracker
-
-After activating the environment, follow the calibration procedure provided in the workshop notes.
-
-Once calibration is complete, start the tracking application:
+#### 4. Run the tracker
 
 ```bash
+cd ~/gimbal
+source .venv/bin/activate
 python3 yolotracker.py
 ```
 
@@ -231,7 +253,7 @@ The application uses the camera feed to detect and track the target, then sends 
 
 To close the camera application, press `q` while the camera window is active.
 
-**Note:** The commands above assume that the workshop software has already been installed and configured. Refer to the workshop instructions for the complete installation, calibration, and hardware setup procedures.
+**Note:** Connect the camera and servo hardware before running the relevant programs. The gimbal calibration command calibrates the servos; `yolotracker.py` starts the camera-tracking application.
 
 ---
 
